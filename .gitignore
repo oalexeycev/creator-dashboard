@@ -1,0 +1,21 @@
+# Secrets
+.env
+client_secret*.json
+youtube_oauth_token.json
+instagram_session.json
+
+# Database
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store

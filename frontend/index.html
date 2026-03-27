@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Creator Dashboard</h1>
+            <span class="last-update" id="lastUpdate">—</span>
+        </div>
+        <div class="header-right">
+            <div class="period-switcher">
+                <button class="period-btn active" data-days="7">7д</button>
+                <button class="period-btn" data-days="30">30д</button>
+                <button class="period-btn" data-days="90">90д</button>
+            </div>
+            <div class="date-range">
+                <input type="date" id="dateFrom" class="date-input" title="Дата начала">
+                <span class="date-sep">—</span>
+                <input type="date" id="dateTo" class="date-input" title="Дата конца">
+                <button class="btn btn-sm" id="btnDateApply">Применить</button>
+                <button class="btn btn-sm btn-ghost" id="btnDateClear">Сброс</button>
+            </div>
+            <button class="btn" id="btnRefresh">Обновить</button>
+            <button class="btn btn-primary" id="btnCollect">
+                <span id="collectText">Собрать сейчас</span>
+                <span id="collectSpinner" class="spinner hidden"></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="cardsContainer">
+        <div class="empty-state" id="emptyState">
+            <p>Загрузка данных...</p>
+        </div>
+    </main>
+
+    <section id="videosSection" class="videos-section hidden">
+        <h2 id="videosTitle"></h2>
+        <div id="videosGrid" class="videos-grid"></div>
+    </section>
+
+    <section id="feedSection" class="feed-section">
+        <div class="feed-header">
+            <h2>Лента комментариев</h2>
+            <span class="feed-count" id="feedCount"></span>
+        </div>
+        <div id="feedList" class="feed-list">
+            <div class="empty-state"><p>Нажми «Собрать сейчас» для загрузки комментариев</p></div>
+        </div>
+    </section>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
